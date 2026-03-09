@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIOps Control Room</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop backdrop-a"></div>
+    <div class="backdrop backdrop-b"></div>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Autonomous Reliability Workbench</p>
+        <h1>AIOps Control Room</h1>
+        <p class="hero-copy">
+          Observe live logs, cluster recurring failures, retrieve operational knowledge, and reason over incidents with an agentic assistant.
+        </p>
+      </div>
+      <div class="status-strip">
+        <div class="status-card">
+          <span class="status-label">Runtime</span>
+          <strong id="health-status">Checking...</strong>
+        </div>
+        <div class="status-card">
+          <span class="status-label">Model</span>
+          <strong id="model-status">Unknown</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel panel-wide">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Bootstrap</p>
+            <h2>Ingest telemetry and knowledge</h2>
+          </div>
+          <button id="seed-demo" class="button button-secondary">Load demo dataset</button>
+        </div>
+        <div class="split">
+          <form id="log-form" class="stack">
+            <label for="log-input">Log batch JSON</label>
+            <textarea id="log-input" spellcheck="false"></textarea>
+            <button type="submit" class="button">Ingest logs</button>
+          </form>
+          <form id="knowledge-form" class="stack">
+            <label for="knowledge-title">Runbook title</label>
+            <input id="knowledge-title" type="text" placeholder="Checkout timeout playbook" />
+            <label for="knowledge-source">Source</label>
+            <input id="knowledge-source" type="text" placeholder="runbook://service/topic" />
+            <label for="knowledge-tags">Tags</label>
+            <input id="knowledge-tags" type="text" placeholder="checkout,database,incident" />
+            <label for="knowledge-content">Runbook content</label>
+            <textarea id="knowledge-content" spellcheck="false"></textarea>
+            <button type="submit" class="button">Add knowledge</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Observability</p>
+            <h2>Live log view</h2>
+          </div>
+          <div class="compact-stats" id="summary-cards"></div>
+        </div>
+        <form id="log-query-form" class="toolbar">
+          <input id="log-search" type="text" placeholder="Search logs, services, stack traces..." />
+          <input id="log-service" type="text" placeholder="Service" />
+          <select id="log-level">
+            <option value="">Any level</option>
+            <option value="ERROR">ERROR</option>
+            <option value="WARN">WARN</option>
+            <option value="INFO">INFO</option>
+            <option value="DEBUG">DEBUG</option>
+            <option value="FATAL">FATAL</option>
+          </select>
+          <button type="submit" class="button">Refresh logs</button>
+        </form>
+        <div id="log-results" class="result-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Pattern Mining</p>
+            <h2>Error signatures</h2>
+          </div>
+          <button id="refresh-signatures" class="button button-secondary">Recompute</button>
+        </div>
+        <div id="signature-results" class="result-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">RAG</p>
+            <h2>Knowledge retrieval</h2>
+          </div>
+          <span class="muted" id="knowledge-count">0 documents</span>
+        </div>
+        <form id="knowledge-search-form" class="toolbar">
+          <input id="knowledge-search" type="text" placeholder="Search runbooks, postmortems, SOPs..." />
+          <button type="submit" class="button">Search knowledge</button>
+        </form>
+        <div id="knowledge-results" class="result-list"></div>
+      </section>
+
+      <section class="panel panel-chat">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Agent</p>
+            <h2>Incident copilot</h2>
+          </div>
+        </div>
+        <div id="chat-feed" class="chat-feed"></div>
+        <form id="chat-form" class="chat-form">
+          <textarea id="chat-input" placeholder="Ask about an incident, service, failure pattern, or remediation path..."></textarea>
+          <button type="submit" class="button">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js"></script>
+  </body>
+  </html>

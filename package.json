@@ -1,0 +1,13 @@
+{
+  "name": "aiops-v2",
+  "version": "0.1.0",
+  "description": "Zero-dependency AIOps MVP with log observability, signature extraction, RAG, and an agentic chatbot.",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "smoke": "node src/smoke.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
